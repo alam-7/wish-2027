@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b080f">
+
+  <title>Where It All Began | Dear Talaa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+  <a href="index.html" class="logo">
+    For Talaa <span>♡</span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Toggle navigation">
+    ☰
+  </button>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="her.html">Her Gallery</a>
+    <a href="letter.html">Letter</a>
+    <a href="beginning.html">Beginning</a>
+    <a href="wishes.html">Wishes</a>
+    <a href="future.html">Future</a>
+    <a href="finale.html">Finale</a>
+  </nav>
+
+</header>
+
+
+<main>
+
+  <section class="page-hero">
+
+    <p class="eyebrow">EVERY BEAUTIFUL STORY HAS A BEGINNING</p>
+
+    <h1>
+      Where It All
+      <span>Began.</span>
+    </h1>
+
+    <p class="hero-description">
+      Some beginnings are planned. Others happen unexpectedly
+      and become something worth remembering.
+    </p>
+
+  </section>
+
+
+  <section class="section intro">
+
+    <p class="eyebrow">A DATE WORTH REMEMBERING</p>
+
+    <h2>
+      9 November
+      <span>♡</span>
+    </h2>
+
+    <p>
+      I never knew that an ordinary day could become
+      such a special date. Sometimes life brings people
+      into our world without any warning, and slowly,
+      they become an important part of our days.
+    </p>
+
+  </section>
+
+
+  <section class="section timeline-section">
+
+    <div class="section-heading">
+
+      <p class="eyebrow">A LITTLE STORY</p>
+
+      <h2>
+        From an unexpected beginning
+        <span>to something special.</span>
+      </h2>
+
+    </div>
+
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <span class="timeline-date">09 NOVEMBER</span>
+
+        <h3>The Beginning</h3>
+
+        <p>
+          A day that I didn't know would become
+          so meaningful. The beginning of something
+          I never expected.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <span class="timeline-date">SOMEWHERE ALONG THE WAY</span>
+
+        <h3>Getting to Know You</h3>
+
+        <p>
+          Little conversations, familiar moments,
+          and gradually discovering more about you.
+        </p>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <span class="timeline-date">TODAY</span>
+
+        <h3>A Special Place</h3>
+
+        <p>
+          Looking back, I'm glad our paths crossed.
+          You make my life more beautiful in your own way.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="section closing-note">
+
+    <p class="eyebrow">AND THIS IS JUST THE BEGINNING</p>
+
+    <h2>
+      Some stories are
+      <span>worth continuing.</span>
+    </h2>
+
+    <p>
+      I'm grateful for the unexpected beginning
+      and hopeful for all the beautiful chapters ahead.
+    </p>
+
+    <a href="wishes.html" class="btn">
+      Next Chapter →
+    </a>
+
+  </section>
+
+</main>
+
+
+<footer class="footer">
+
+  <p>A little New Year surprise for Talaa ♡</p>
+
+  <span>Happy New Year 2027</span>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
