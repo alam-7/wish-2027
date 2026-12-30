@@ -1,135 +1,73 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-  // =================================
   // MOBILE NAVIGATION
-  // =================================
-
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
 
   if (menuToggle && navLinks) {
-
-    menuToggle.addEventListener("click", function () {
-      navLinks.classList.toggle("nav-active");
-
-      const isOpen = navLinks.classList.contains("nav-active");
-
-      menuToggle.setAttribute("aria-expanded", isOpen);
-      menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("nav-active");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
         navLinks.classList.remove("nav-active");
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
       });
     });
   }
 
-
-  // =================================
-  // ACTIVE NAVIGATION LINK
-  // =================================
-
-  const currentPage = window.location.pathname
-    .split("/")
-    .pop() || "index.html";
-
-  document.querySelectorAll(".nav-links a").forEach(function (link) {
-
-    const linkPage = link.getAttribute("href");
-
-    if (linkPage === currentPage) {
-      link.classList.add("active");
-    }
-
-  });
-
-
-  // =================================
   // PHOTO LIGHTBOX
-  // =================================
-
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightboxImage");
   const lightboxClose = document.getElementById("lightboxClose");
 
-  function closeLightbox() {
+  if (lightbox && lightboxImage) {
 
-    if (!lightbox) return;
+    const galleryImages = document.querySelectorAll(".gallery-item img");
 
-    lightbox.classList.remove("lightbox-active");
-    document.body.style.overflow = "";
+    galleryImages.forEach(image => {
+      image.style.cursor = "zoom-in";
 
-    if (lightboxImage) {
-      lightboxImage.src = "";
-    }
+      image.addEventListener("click", () => {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt || "Gallery photograph";
 
-  }
-
-  document.querySelectorAll(
-    ".gallery-item img, .chapter-card img"
-  ).forEach(function (img) {
-
-    img.style.cursor = "zoom-in";
-
-    img.addEventListener("click", function () {
-
-      if (!lightbox || !lightboxImage) return;
-
-      lightboxImage.src = img.currentSrc || img.src;
-      lightboxImage.alt = img.alt || "Photograph";
-
-      lightbox.classList.add("lightbox-active");
-      document.body.style.overflow = "hidden";
-
+        lightbox.classList.add("active");
+        document.body.classList.add("lightbox-open");
+      });
     });
 
-  });
+    const closeLightbox = () => {
+      lightbox.classList.remove("active");
+      document.body.classList.remove("lightbox-open");
+      lightboxImage.src = "";
+    };
 
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
 
-  if (lightboxClose) {
-    lightboxClose.addEventListener("click", closeLightbox);
-  }
-
-  if (lightbox) {
-
-    lightbox.addEventListener("click", function (event) {
-
+    lightbox.addEventListener("click", event => {
       if (event.target === lightbox) {
         closeLightbox();
       }
-
     });
 
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+    });
   }
 
+  // UPDATE COPYRIGHT YEAR IF ELEMENT EXISTS
+  const yearElement = document.querySelector("[data-current-year]");
 
-  // Close lightbox using Escape key
-
-  document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-      closeLightbox();
-    }
-
-  });
-
-
-  // =================================
-  // IMAGE ERROR DETECTION
-  // =================================
-
-  document.querySelectorAll("img").forEach(function (img) {
-
-    img.addEventListener("error", function () {
-
-      console.error("Image not found:", img.getAttribute("src"));
-
-    });
-
-  });
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 
 });
