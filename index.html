@@ -2,147 +2,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Talaa ❤️ | Happy New Year 2027</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#200b13">
+  <title>Happy New Year, Dear Talaa ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
 
-    <div class="hearts" id="hearts"></div>
+  <div class="floating-hearts" aria-hidden="true"></div>
 
-    <nav>
-        <div class="logo">For Talaa ❤️</div>
-        <button id="musicBtn">♫ Play Music</button>
+  <header class="navbar">
+    <a href="index.html" class="brand">Dear Talaa <span>♡</span></a>
+
+    <button class="menu-toggle" aria-label="Open navigation"
+      aria-expanded="false">☰</button>
+
+    <nav class="nav-links">
+      <a class="active" href="index.html">Home</a>
+      <a href="her.html">Her Gallery</a>
+      <a href="letter.html">My Letter</a>
+      <a href="beginning.html">Our Beginning</a>
+      <a href="every-year.html">Every Year</a>
     </nav>
+  </header>
 
-    <audio id="music" loop>
-        <source src="music/love.mp3" type="audio/mpeg">
-    </audio>
-
+  <main>
     <section class="hero">
-        <p class="small-heading">A LITTLE SOMETHING FOR YOU</p>
+      <div class="hero-content reveal">
+        <p class="eyebrow">A NEW CHAPTER BEGINS · 2027</p>
 
         <h1>Happy New Year</h1>
-        <h2>My Talaa ❤️</h2>
+        <h2>Dear Talaa</h2>
 
-        <p class="intro">
-            Some people enter our lives unexpectedly
-            and suddenly become our favourite part.
-            You are one of those people.
+        <div class="gold-line"></div>
+
+        <p class="hero-description">
+          I wasn't expecting you to enter my life,
+          but somehow you became one of its
+          most beautiful parts.
         </p>
 
-        <a href="#story" class="main-btn">Open Your Surprise ✨</a>
+        <a href="her.html" class="gold-button">
+          A little surprise for you <span>♡</span>
+        </a>
 
-        <div class="year">2027</div>
+        <p class="date-note">OUR STORY BEGAN · 09 NOVEMBER</p>
+      </div>
+
+      <div class="hero-year" aria-hidden="true">2027</div>
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
     </section>
 
-    <section id="story" class="story section">
-        <p class="tag">OUR LITTLE BEGINNING</p>
-        <h2>It All Started on <span>9 November</span></h2>
+    <section class="welcome-section">
+      <p class="eyebrow">A WISH JUST FOR YOU</p>
 
-        <p>
-            I met you on 9 November, and honestly,
-            I never expected someone to become so
-            important to me in such a short time.
-        </p>
+      <h2>
+        A new year, a new chapter,
+        <span>and countless beautiful possibilities.</span>
+      </h2>
 
-        <p>
-            You suddenly came into my life, and
-            everything started feeling a little more
-            beautiful. We got close unexpectedly,
-            and before I realised it, you became
-            one of my closest people.
-        </p>
+      <p>
+        May your days be filled with happiness,
+        your dreams find their way to reality,
+        and your smile never lose its magic.
+      </p>
 
-        <p>
-            It's amazing how someone can become
-            so special without even planning it.
-            And I'm genuinely grateful that I met you.
-        </p>
+      <a href="letter.html" class="text-link">
+        There is something I want to tell you →
+      </a>
     </section>
 
-    <section class="gallery section">
-        <p class="tag">OUR MEMORIES</p>
-        <h2>Little Moments, <span>Beautiful Memories</span></h2>
-
-        <div class="gallery-grid">
-            <img src="images/photo1.jpg" alt="Our memory">
-            <img src="images/photo2.jpg" alt="Beautiful moment">
-            <img src="images/photo3.jpg" alt="Special memory">
-            <img src="images/photo4.jpg" alt="Our picture">
-        </div>
-
-        <p class="gallery-note">
-            Every picture holds a little memory ❤️
-        </p>
+    <section class="home-ending">
+      <span class="decorative-heart">♡</span>
+      <h2>Some people are unexpected blessings.</h2>
+      <p>I'm glad I got to meet you, Talaa.</p>
+      <a href="beginning.html" class="gold-button">
+        Discover our beginning
+      </a>
     </section>
+  </main>
 
-    <section class="message section">
-        <p class="tag">A MESSAGE FROM MY HEART</p>
+  <footer>
+    <p>Made especially for Talaa ♡</p>
+    <span>2027 · A beautiful new chapter</span>
+  </footer>
 
-        <h2>Dear Talaa,</h2>
-
-        <div class="letter">
-            As we welcome 2027, I just want to tell
-            you how happy I am that you came into my life.
-
-            <br><br>
-
-            You had the most unexpected entry into my life,
-            and it's my pleasure to have someone like you.
-
-            <br><br>
-
-            I never thought that in such a small amount
-            of time, someone could become this close to me.
-            But here you are, making ordinary days
-            feel a little more special.
-
-            <br><br>
-
-            You make my life more beautiful.
-            I hope we create countless beautiful
-            memories together.
-
-            <br><br>
-
-            I hope this year brings you happiness,
-            success, peace and everything your heart wishes for.
-
-            <br><br>
-
-            Thank you for being a beautiful part of my life.
-
-            <br><br>
-
-            <span class="signature">
-                With lots of love,<br>
-                Yours ❤️
-            </span>
-        </div>
-    </section>
-
-    <section class="final-section">
-        <div class="glow">❤️</div>
-        <h1>Cheers to 2027</h1>
-        <h2>Talaa & Beautiful Memories</h2>
-
-        <p>
-            One new year, countless new memories,
-            and a special person I hope to keep close.
-        </p>
-
-        <h3>Happy New Year, Talaa! ❤️</h3>
-    </section>
-
-    <footer>
-        Made with love ❤️ Just for Talaa.
-        <p>2027 • A new chapter begins.</p>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
