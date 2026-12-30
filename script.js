@@ -1,105 +1,102 @@
 
-/* =========================================
-   DEAR TALAA — WEBSITE INTERACTIONS
-   Happy New Year 2027
-========================================= */
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener("DOMContentLoaded", () => {
-
+  // =================================
   // MOBILE NAVIGATION
+  // =================================
 
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
 
   if (menuToggle && navLinks) {
 
-    menuToggle.addEventListener("click", () => {
+    menuToggle.addEventListener("click", function () {
+      navLinks.classList.toggle("nav-active");
 
-      navLinks.classList.toggle("show");
+      const isOpen = navLinks.classList.contains("nav-active");
 
-      const isOpen = navLinks.classList.contains("show");
-
-      menuToggle.textContent = isOpen ? "✕" : "☰";
       menuToggle.setAttribute("aria-expanded", isOpen);
-
+      menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
-    // Close menu after selecting a page
-
-    navLinks.querySelectorAll("a").forEach(link => {
-
-      link.addEventListener("click", () => {
-
-        navLinks.classList.remove("show");
-        menuToggle.textContent = "☰";
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("nav-active");
         menuToggle.setAttribute("aria-expanded", "false");
-
+        menuToggle.textContent = "☰";
       });
-
     });
-
   }
 
+
+  // =================================
   // ACTIVE NAVIGATION LINK
+  // =================================
 
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const currentPage = window.location.pathname
+    .split("/")
+    .pop() || "index.html";
 
-  document.querySelectorAll(".nav-links a").forEach(link => {
+  document.querySelectorAll(".nav-links a").forEach(function (link) {
 
     const linkPage = link.getAttribute("href");
 
     if (linkPage === currentPage) {
       link.classList.add("active");
-    } else {
-      link.classList.remove("active");
     }
 
   });
 
-  // PHOTO GALLERY LIGHTBOX
 
-  const galleryImages = document.querySelectorAll(".gallery-item img");
+  // =================================
+  // PHOTO LIGHTBOX
+  // =================================
 
-  if (galleryImages.length > 0) {
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxClose = document.getElementById("lightboxClose");
 
-    const lightbox = document.createElement("div");
+  function closeLightbox() {
 
-    lightbox.className = "lightbox";
+    if (!lightbox) return;
 
-    lightbox.innerHTML = `
-      <button class="lightbox-close" aria-label="Close photo">×</button>
-      <img class="lightbox-image" src="" alt="Enlarged photo">
-    `;
+    lightbox.classList.remove("lightbox-active");
+    document.body.style.overflow = "";
 
-    document.body.appendChild(lightbox);
+    if (lightboxImage) {
+      lightboxImage.src = "";
+    }
 
-    const enlargedImage = lightbox.querySelector(".lightbox-image");
-    const closeButton = lightbox.querySelector(".lightbox-close");
+  }
 
-    galleryImages.forEach(photo => {
+  document.querySelectorAll(
+    ".gallery-item img, .chapter-card img"
+  ).forEach(function (img) {
 
-      photo.addEventListener("click", () => {
+    img.style.cursor = "zoom-in";
 
-        enlargedImage.src = photo.src;
-        enlargedImage.alt = photo.alt;
+    img.addEventListener("click", function () {
 
-        lightbox.classList.add("lightbox-active");
-        document.body.style.overflow = "hidden";
+      if (!lightbox || !lightboxImage) return;
 
-      });
+      lightboxImage.src = img.currentSrc || img.src;
+      lightboxImage.alt = img.alt || "Photograph";
+
+      lightbox.classList.add("lightbox-active");
+      document.body.style.overflow = "hidden";
 
     });
 
-    function closeLightbox() {
+  });
 
-      lightbox.classList.remove("lightbox-active");
-      document.body.style.overflow = "";
 
-    }
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
 
-    closeButton.addEventListener("click", closeLightbox);
+  if (lightbox) {
 
-    lightbox.addEventListener("click", event => {
+    lightbox.addEventListener("click", function (event) {
 
       if (event.target === lightbox) {
         closeLightbox();
@@ -107,14 +104,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    document.addEventListener("keydown", event => {
+  }
 
-      if (event.key === "Escape") {
-        closeLightbox();
-      }
+
+  // Close lightbox using Escape key
+
+  document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+      closeLightbox();
+    }
+
+  });
+
+
+  // =================================
+  // IMAGE ERROR DETECTION
+  // =================================
+
+  document.querySelectorAll("img").forEach(function (img) {
+
+    img.addEventListener("error", function () {
+
+      console.error("Image not found:", img.getAttribute("src"));
 
     });
 
-  }
+  });
 
 });
