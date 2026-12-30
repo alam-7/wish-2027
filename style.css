@@ -1,69 +1,696 @@
 
-/* FINAL GALLERY ALIGNMENT FIX */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-html, body {
+/* ================================
+   1. GLOBAL DESIGN
+================================ */
+
+:root {
+  --background: #1b080f;
+  --burgundy: #350e1d;
+  --burgundy-light: #50182b;
+  --gold: #d8b77e;
+  --cream: #fff7ed;
+  --muted: #c5b1b5;
+  --border: rgba(216,183,126,.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
   width: 100%;
-  max-width: 100%;
   overflow-x: hidden;
 }
 
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* ================================
+   2. NAVIGATION
+================================ */
+
+.navbar {
+  min-height: 80px;
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  position: relative;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 12px;
+  transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ================================
+   3. TYPOGRAPHY
+================================ */
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: clamp(36px, 5vw, 60px);
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 29px;
+}
+
+h1 span,
+h2 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .25em;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+/* ================================
+   4. BUTTONS
+================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 25px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: .08em;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--background);
+}
+
+.text-link {
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 5px;
+}
+
+/* ================================
+   5. HOME HERO
+================================ */
+
+.hero {
+  max-width: 1240px;
+  margin: auto;
+  padding: 85px 7%;
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.hero-description {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  object-position: center;
+  padding: 8px;
+  border: 1px solid var(--gold);
+  background: var(--burgundy);
+}
+
+.image-caption {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+}
+
+/* ================================
+   6. SECTIONS
+================================ */
+
 main {
   width: 100%;
-  max-width: 100%;
+  max-width: 1240px;
+  margin: auto;
 }
 
 .section {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding: 85px 7%;
+}
+
+.intro,
+.closing-note {
+  text-align: center;
+  max-width: 950px;
+  margin: auto;
+}
+
+.intro p:not(.eyebrow),
+.closing-note p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 720px;
+  margin: 0 auto 25px;
 }
 
 .section-heading {
-  width: 100%;
-  max-width: 700px;
-  margin: 0 auto 35px;
-  padding: 0 10px;
+  max-width: 760px;
+  margin: 0 auto 45px;
   text-align: center;
-  overflow-wrap: break-word;
 }
+
+.section-heading p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+/* ================================
+   7. CHAPTER CARDS
+================================ */
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.chapter-card {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--burgundy);
+  border: 1px solid var(--border);
+  transition: .3s;
+}
+
+.chapter-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.chapter-card img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+}
+
+.chapter-info {
+  padding: 20px;
+}
+
+.chapter-info h3 {
+  margin: 8px 0;
+}
+
+.chapter-info p,
+.chapter-info span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chapter-placeholder {
+  min-height: 220px;
+  padding: 25px;
+  background: linear-gradient(145deg, #50182b, #1b080f);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--gold);
+}
+
+.center-action {
+  text-align: center;
+  margin-top: 35px;
+}
+
+/* ================================
+   8. GALLERY
+================================ */
 
 .gallery-grid {
   width: 100%;
-  max-width: 100%;
+  max-width: 1000px;
+  margin: auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 25px;
 }
 
 .gallery-item {
   min-width: 0;
-  width: 100%;
+  padding: 10px;
   overflow: hidden;
+  background: var(--burgundy);
+  border: 1px solid var(--border);
 }
 
 .gallery-item img {
   display: block;
   width: 100%;
-  height: 350px;
+  height: 420px;
   object-fit: cover;
+  cursor: zoom-in;
+  transition: transform .3s;
 }
 
-@media (max-width: 600px) {
-  .gallery-grid {
+.gallery-item img:hover {
+  transform: scale(1.02);
+}
+
+.gallery-caption {
+  padding: 12px 8px 5px;
+  text-align: center;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+}
+
+/* ================================
+   9. PAGE HEADERS
+================================ */
+
+.page-hero {
+  width: 100%;
+  max-width: 950px;
+  margin: auto;
+  padding: 90px 25px 45px;
+  text-align: center;
+}
+
+.page-hero > p:not(.eyebrow) {
+  max-width: 680px;
+  margin: auto;
+  color: var(--muted);
+}
+
+/* ================================
+   10. LETTER
+================================ */
+
+.letter-section {
+  padding: 25px 20px 75px;
+}
+
+.letter-card {
+  max-width: 780px;
+  margin: auto;
+  padding: 55px;
+  background: #28101a;
+  border: 1px solid var(--border);
+}
+
+.letter-card p {
+  color: #e8dadd;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.9;
+}
+
+.letter-signature {
+  color: var(--gold) !important;
+  font-style: italic;
+}
+
+/* ================================
+   11. TIMELINE
+================================ */
+
+.timeline-section {
+  max-width: 950px;
+  margin: auto;
+}
+
+.timeline {
+  max-width: 720px;
+  margin: auto;
+  padding-left: 30px;
+  border-left: 1px solid var(--gold);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 40px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.timeline-date {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .15em;
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+/* ================================
+   12. WISHES
+================================ */
+
+.wishes-grid {
+  padding: 20px 7% 65px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wish-card {
+  padding: 28px;
+  background: var(--burgundy);
+  border: 1px solid var(--border);
+}
+
+.wish-card h3 {
+  margin: 12px 0;
+}
+
+.wish-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ================================
+   13. CLOSING AND FOOTER
+================================ */
+
+.closing-note {
+  padding-top: 75px;
+  padding-bottom: 85px;
+}
+
+.footer,
+.site-footer {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.footer p,
+.site-footer p {
+  margin: 5px;
+}
+
+/* ================================
+   14. LIGHTBOX
+================================ */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(12, 3, 7, .96);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+
+.lightbox.lightbox-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-image {
+  max-width: 92vw;
+  max-height: 86vh;
+  object-fit: contain;
+  border: 1px solid var(--gold);
+  padding: 6px;
+  background: var(--burgundy);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  color: var(--gold);
+  background: transparent;
+  border: none;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+/* ================================
+   15. TABLET RESPONSIVENESS
+================================ */
+
+@media (max-width: 850px) {
+
+  .navbar {
+    padding: 16px 22px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 22px;
+    background: #230b14;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .nav-links.nav-active {
+    display: flex;
+  }
+
+  .hero {
     grid-template-columns: 1fr;
+    text-align: center;
+    padding: 55px 25px;
+    gap: 35px;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-image {
+    max-width: 500px;
+  }
+
+  .chapter-grid,
+  .wishes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================================
+   16. MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 560px) {
+
+  .navbar {
+    min-height: 70px;
+  }
+
+  .logo {
+    font-size: 27px;
+  }
+
+  .section {
+    padding: 50px 18px;
+  }
+
+  .page-hero {
+    padding: 60px 20px 35px;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(45px, 12vw, 62px);
+  }
+
+  .page-hero > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 50px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 12vw, 65px);
+  }
+
+  .hero-photo {
+    height: auto;
+    max-height: 520px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .gallery-grid,
+  .chapter-grid,
+  .wishes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-grid {
+    gap: 20px;
   }
 
   .gallery-item img {
     height: auto;
-    max-height: 480px;
-    object-fit: cover;
+    aspect-ratio: 4 / 5;
+    max-height: 560px;
   }
 
-  .section-heading h2,
-  .section-heading p {
-    max-width: 100%;
-    overflow-wrap: break-word;
+  .chapter-card img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    max-height: 480px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+    padding: 0 5px;
+  }
+
+  .letter-card {
+    padding: 28px 22px;
+  }
+
+  .letter-card p {
+    font-size: 18px;
+  }
+
+  .wish-card {
+    padding: 23px;
+  }
+
+  .timeline {
+    margin-left: 8px;
+  }
+
+  .footer,
+  .site-footer {
+    padding: 25px 15px;
   }
 }
