@@ -1,113 +1,156 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Beautiful Talaa ❤️</title>
+  <meta name="theme-color" content="#1b080f">
+
+  <title>Her | Dear Talaa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
+
 <body>
 
-  <div class="floating-hearts" aria-hidden="true"></div>
+  <!-- NAVIGATION -->
 
   <header class="navbar">
-    <a href="index.html" class="brand">Dear Talaa <span>♡</span></a>
-    <button class="menu-toggle" aria-label="Open navigation"
-      aria-expanded="false">☰</button>
+
+    <a href="index.html" class="logo">
+      For Talaa <span>♡</span>
+    </a>
+
     <nav class="nav-links">
       <a href="index.html">Home</a>
-      <a class="active" href="her.html">Her Gallery</a>
-      <a href="letter.html">My Letter</a>
-      <a href="beginning.html">Our Beginning</a>
-      <a href="every-year.html">Every Year</a>
+      <a href="her.html" class="active">Her</a>
+      <a href="letter.html">Letter</a>
+      <a href="beginning.html">Beginning</a>
+      <a href="wishes.html">Wishes</a>
+      <a href="future.html">Future</a>
+      <a href="finale.html">Finale</a>
     </nav>
+
+    <button class="menu-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+
   </header>
 
+
+  <!-- PAGE INTRODUCTION -->
+
   <main>
+
     <section class="page-hero">
-      <p class="eyebrow">A LITTLE CORNER DEDICATED TO YOU</p>
-      <h1>The Beautiful Talaa</h1>
+
+      <p class="eyebrow">THE PERSON BEHIND THIS LITTLE WEBSITE</p>
+
+      <h1>
+        A page dedicated to
+        <span>you, Talaa.</span>
+      </h1>
+
       <p>
-        No special occasion needed.
-        You deserve a page of your own.
+        No special occasion is needed to celebrate someone
+        who makes life a little more beautiful.
+        This page is simply for you.
       </p>
+
     </section>
+
+
+    <!-- PHOTO GALLERY -->
 
     <section class="gallery-section">
 
-      <div class="gallery-intro">
-        <span>01 — 08</span>
-        <h2>Just You, Talaa.</h2>
-        <p>A collection of your beautiful portraits.</p>
-      </div>
+      <div class="photo-gallery">
 
-      <div class="photo-grid">
+        <div class="gallery-item">
+          <img src="images/talaa1.jpg" alt="Talaa - Portrait 1">
+        </div>
 
-        <figure class="photo-card">
-          <img src="images/talaa1.jpg" alt="Talaa portrait 1">
-          <figcaption>Simply Talaa ♡</figcaption>
-        </figure>
+        <div class="gallery-item">
+          <img src="images/talaa2.jpg" alt="Talaa - Portrait 2">
+        </div>
 
-        <figure class="photo-card">
-          <img src="images/talaa2.jpg" alt="Talaa portrait 2">
-          <figcaption>Beautiful in her own way</figcaption>
-        </figure>
+        <div class="gallery-item">
+          <img src="images/talaa3.jpg" alt="Talaa - Portrait 3">
+        </div>
 
-        <figure class="photo-card">
-          <img src="images/talaa3.jpg" alt="Talaa portrait 3">
-          <figcaption>A little bit of magic</figcaption>
-        </figure>
+        <div class="gallery-item">
+          <img src="images/talaa4.jpg" alt="Talaa - Portrait 4">
+        </div>
 
-        <figure class="photo-card">
-          <img src="images/talaa4.jpg" alt="Talaa portrait 4">
-          <figcaption>Just being you</figcaption>
-        </figure>
+        <div class="gallery-item">
+          <img src="images/talaa5.jpg" alt="Talaa - Portrait 5">
+        </div>
 
-        <figure class="photo-card">
-          <img src="images/talaa5.jpg" alt="Talaa portrait 5">
-          <figcaption>One of a kind</figcaption>
-        </figure>
+        <div class="gallery-item">
+          <img src="images/talaa6.jpg" alt="Talaa - Portrait 6">
+        </div>
 
-        <figure class="photo-card">
-          <img src="images/talaa6.jpg" alt="Talaa portrait 6">
-          <figcaption>A beautiful presence</figcaption>
-        </figure>
+        <div class="gallery-item">
+          <img src="images/talaa7.jpg" alt="Talaa - Portrait 7">
+        </div>
 
-        <figure class="photo-card">
-          <img src="images/talaa7.jpg" alt="Talaa portrait 7">
-          <figcaption>Simply special</figcaption>
-        </figure>
-
-        <figure class="photo-card">
-          <img src="images/talaa8.jpg" alt="Talaa portrait 8">
-          <figcaption>Always wonderful ♡</figcaption>
-        </figure>
+        <div class="gallery-item">
+          <img src="images/talaa8.jpg" alt="Talaa - Portrait 8">
+        </div>
 
       </div>
 
-      <p class="gallery-bottom">
-        A whole little gallery, just for you.
+    </section>
+
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="center-message">
+
+      <h2>
+        Beautiful moments deserve
+        a beautiful place.
+      </h2>
+
+      <p>
+        And this little space will always have room
+        for more photographs and more chapters.
       </p>
 
     </section>
 
-    <section class="next-section">
-      <p>There are a few things I want you to know.</p>
-      <a href="letter.html" class="gold-button">Read My Letter →</a>
-    </section>
+
+    <!-- NEXT PAGE -->
+
+    <div class="next-chapter">
+
+      <a href="letter.html" class="outline-button">
+        Next Chapter: A Letter for You →
+      </a>
+
+    </div>
+
   </main>
 
-  <footer>
-    <p>Dedicated to Talaa ♡</p>
-    <span>2027</span>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <p>For Talaa ♡ · Made with care.</p>
+
+    <p>2027</p>
+
   </footer>
 
-  <div class="lightbox" aria-hidden="true">
-    <button class="lightbox-close" aria-label="Close photo">×</button>
-    <img src="" alt="Enlarged Talaa portrait">
-  </div>
+
+  <script src="script.js"></script>
 
 </body>
 </html>
