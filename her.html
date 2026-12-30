@@ -1,23 +1,123 @@
-<div class="gallery-grid">
 
-  <div class="gallery-item">
-    <img src="IMG_20261231_001612.jpg" alt="Talaa">
-    <p class="gallery-caption">Simply beautiful.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3b101d">
+  <title>Her Gallery | Talaa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">For Talaa <span>♡</span></a>
+
+      <button class="menu-toggle" aria-label="Open navigation">
+        ☰
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="her.html" class="active">Her</a></li>
+        <li><a href="letter.html">Letter</a></li>
+        <li><a href="beginning.html">Beginning</a></li>
+        <li><a href="wishes.html">Wishes</a></li>
+        <li><a href="future.html">Future</a></li>
+        <li><a href="finale.html">Finale</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-container">
+
+    <section class="page-heading">
+      <p class="eyebrow">A little corner dedicated to you</p>
+      <h1>Simply, <span>Talaa.</span></h1>
+      <p>
+        Five little glimpses, each one worth keeping.
+        This page is all about you.
+      </p>
+    </section>
+
+    <section class="gallery-section">
+      <div class="gallery-grid">
+
+        <div class="gallery-item">
+          <img
+            src="IMG_20261231_001612.jpg"
+            alt="Talaa photograph 1"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="IMG_20261231_001739.jpg"
+            alt="Talaa photograph 2"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="IMG_20261231_002239.jpg"
+            alt="Talaa photograph 3"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="IMG_20261231_022814.jpg"
+            alt="Talaa photograph 4"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="Screenshot_2026-12-31-00-13-52-919_com.whatsapp-edit.jpg"
+            alt="Talaa photograph 5"
+            loading="lazy"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <section class="gallery-note">
+      <p class="eyebrow">A small reminder</p>
+      <h2>Some people make ordinary moments special.</h2>
+      <p>
+        And you have a way of making even the simplest moments
+        feel a little more beautiful.
+      </p>
+    </section>
+
+    <div class="chapter-navigation">
+      <a href="index.html" class="btn btn-secondary">← Home</a>
+      <a href="letter.html" class="btn">Continue to the Letter →</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with care for Talaa ♡</p>
+    <p>Welcome, 2027.</p>
+  </footer>
+
+  <!-- Image lightbox -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightboxClose" class="lightbox-close" aria-label="Close">
+      ×
+    </button>
+    <img id="lightboxImage" src="" alt="Expanded photograph">
   </div>
 
-  <div class="gallery-item">
-    <img src="IMG_20261231_001739.jpg" alt="Talaa">
-    <p class="gallery-caption">A lovely moment.</p>
-  </div>
+  <script src="script.js"></script>
 
-  <div class="gallery-item">
-    <img src="IMG_20261231_002239.jpg" alt="Talaa">
-    <p class="gallery-caption">One of a kind.</p>
-  </div>
-
-  <div class="gallery-item">
-    <img src="IMG_20261231_022814.jpg" alt="Talaa">
-    <p class="gallery-caption">A special photograph.</p>
-  </div>
-
-</div>
+</body>
+</html>
