@@ -2,310 +2,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#260b18">
-  <title>One Question for You | Talaa ♡</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3b101d">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>One Question for You | Talaa</title>
 
-  <link rel="stylesheet" href="style.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
 
-  <style>
-    .proposal-page {
-      background: radial-gradient(ellipse at top, #542039, #260b18 65%);
-      min-height: 100vh;
-      overflow: hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: #f9e9dc;
+    background:
+        radial-gradient(ellipse at 50% 20%, #702b3b 0%, transparent 55%),
+        linear-gradient(145deg, #1c0910, #3b101d 55%, #17080e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 16px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+    padding: 45px 30px;
+    border: 1px solid rgba(225, 184, 132, 0.35);
+    border-radius: 22px;
+    background: rgba(35, 10, 19, 0.58);
+    box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-line {
+    color: #d8b47e;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.heart {
+    font-size: 48px;
+    color: #e8b7a6;
+    margin-bottom: 20px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 9vw, 65px);
+    line-height: 1.05;
+    font-weight: 500;
+    color: #e8c99a;
+    margin-bottom: 22px;
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #d5a9a1;
+    margin-bottom: 30px;
+}
+
+.message {
+    max-width: 510px;
+    margin: 0 auto;
+    color: #f0dcd4;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.7;
+}
+
+.divider {
+    width: 75px;
+    height: 1px;
+    background: #c7a16c;
+    margin: 32px auto;
+}
+
+.question {
+    font-family: 'Cormorant Garamond', serif;
+    color: #f0d0a0;
+    font-size: clamp(28px, 6vw, 39px);
+    margin-bottom: 27px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+button {
+    width: 100%;
+    max-width: 340px;
+    padding: 15px 20px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes {
+    border: 1px solid #d8b47e;
+    background: linear-gradient(135deg, #d8b47e, #f0d5aa);
+    color: #35101c;
+}
+
+.yes:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(216,180,126,0.25);
+}
+
+.time {
+    border: 1px solid rgba(232,201,154,0.5);
+    background: transparent;
+    color: #f5dfd2;
+}
+
+.time:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.response {
+    display: none;
+    max-width: 470px;
+    margin: 25px auto 0;
+    padding: 22px;
+    border: 1px solid rgba(216,180,126,0.35);
+    border-radius: 15px;
+    color: #f5dfd2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.5;
+    animation: appear 0.7s ease;
+}
+
+.signature {
+    margin-top: 40px;
+    color: #c9a47b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #d8b47e;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.back:hover {
+    color: #fff0d5;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 38px 20px;
     }
 
-    .proposal-hero {
-      min-height: 88vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 70px 22px;
+    .message {
+        font-size: 20px;
     }
-
-    .proposal-content {
-      max-width: 780px;
-      animation: appear 1.4s ease both;
-    }
-
-    .proposal-content h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3.2rem, 9vw, 6.5rem);
-      line-height: 1.05;
-      color: #fff4e8;
-      margin: 30px 0;
-    }
-
-    .proposal-content h1 span {
-      color: #e8bd83;
-      font-style: italic;
-    }
-
-    .proposal-content p {
-      color: #ead8dc;
-      line-height: 1.9;
-      font-size: 1.05rem;
-    }
-
-    .heart-symbol {
-      font-size: 4rem;
-      color: #e8bd83;
-      margin: 35px 0;
-      animation: heartbeat 2s infinite;
-    }
-
-    .proposal-letter {
-      max-width: 760px;
-      margin: 40px auto 90px;
-      padding: 40px 28px;
-      text-align: center;
-      border: 1px solid #b58a63;
-      border-radius: 18px;
-      background: #ffffff08;
-      backdrop-filter: blur(8px);
-    }
-
-    .proposal-letter h2 {
-      color: #f3d2a4;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.8rem;
-    }
-
-    .proposal-letter p {
-      color: #f1dfe3;
-      font-size: 1.08rem;
-      line-height: 2;
-      margin: 20px 0;
-    }
-
-    .proposal-question {
-      text-align: center;
-      padding: 100px 20px;
-      background: linear-gradient(145deg, #3a1225, #1b080f);
-    }
-
-    .proposal-question h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      color: #f3d2a4;
-      margin: 25px 0;
-    }
-
-    .proposal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      margin-top: 35px;
-    }
-
-    .proposal-actions button {
-      border: 1px solid #e8bd83;
-      background: #e8bd83;
-      color: #260b18;
-      padding: 15px 25px;
-      border-radius: 40px;
-      font: inherit;
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    .proposal-actions button:hover {
-      transform: translateY(-4px);
-      background: #fff0d9;
-    }
-
-    .proposal-actions .secondary {
-      background: transparent;
-      color: #f3d2a4;
-    }
-
-    .proposal-answer {
-      display: none;
-      max-width: 600px;
-      margin: 35px auto 0;
-      color: #f8e3c5;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
-      line-height: 1.5;
-    }
-
-    .proposal-answer.show {
-      display: block;
-      animation: appear 1s ease both;
-    }
-
-    .proposal-signature {
-      color: #e8bd83;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      font-style: italic;
-      margin-top: 35px;
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-    }
-
-    @media(max-width: 600px) {
-      .proposal-letter {
-        margin: 30px 18px 70px;
-        padding: 30px 20px;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
-<body class="proposal-page">
+<body>
 
-<header class="navbar">
-  <a href="index.html" class="logo">For Talaa <span>♡</span></a>
+<main class="container">
 
-  <nav class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="her.html">Her</a>
-    <a href="letter.html">Letter</a>
-    <a href="proposal.html" class="active">Proposal</a>
-    <a href="beginning.html">Beginning</a>
-    <a href="wishes.html">Wishes</a>
-    <a href="future.html">Future</a>
-    <a href="finale.html">Finale</a>
-  </nav>
+    <div class="top-line">A little something from my heart</div>
 
-  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-</header>
+    <div class="heart">♡</div>
 
-<main>
+    <h1>Talaa</h1>
 
-<section class="proposal-hero">
-  <div class="proposal-content">
+    <div class="subtitle">ONE QUESTION · JUST FOR YOU</div>
 
-    <p class="eyebrow">A LITTLE SOMETHING FROM MY HEART</p>
+    <div class="message">
+        Some people enter our lives and make ordinary
+        moments feel a little more special.
 
-    <div class="heart-symbol">♡</div>
+        <br><br>
 
-    <h1>Talaa,<br>
-      <span>Can I ask you something?</span>
-    </h1>
+        You have brought a kind of happiness into my life
+        that words cannot always explain.
 
-    <p>
-      Sometimes, the most beautiful things in life
-      happen unexpectedly. And meeting you is one
-      of those things I am genuinely grateful for.
-    </p>
+        <br><br>
 
-    <p>So, take a moment. This one is for you.</p>
+        I don't know everything the future holds,
+        but I know that I would love to make more
+        beautiful memories with you.
 
-  </div>
-</section>
+        <br><br>
 
-<section class="proposal-letter">
+        I don't want to rush anything.
+        I simply want to be honest about what is in my heart.
+    </div>
 
-  <p class="eyebrow">WORDS I WANT YOU TO KNOW</p>
+    <div class="divider"></div>
 
-  <h2>Dear Talaa, ♡</h2>
+    <div class="question">
+        Would you like to be part of my story?
+    </div>
 
-  <p>
-    I don't know if there are perfect words to describe
-    what you mean to me, but I know that your presence
-    has made my days more beautiful.
-  </p>
+    <div class="buttons">
 
-  <p>
-    I don't promise a perfect journey, because life
-    doesn't always go according to our plans.
-    But I would love to make the journey meaningful,
-    with honesty, respect, understanding and happiness.
-  </p>
+        <button class="yes" onclick="showAnswer('yes')">
+            Yes, let's see where life takes us ♡
+        </button>
 
-  <p>
-    I want to celebrate your achievements, support
-    your dreams, listen to your thoughts and appreciate
-    even the smallest moments we share.
-  </p>
+        <button class="time" onclick="showAnswer('time')">
+            I need a little time
+        </button>
 
-  <p>
-    I don't want to rush anything. I simply want you
-    to know that my feelings are genuine, and I would
-    love the opportunity to build something beautiful
-    together, one chapter at a time.
-  </p>
+    </div>
 
-  <p>
-    Whatever your answer may be, I will respect it.
-    Your happiness and comfort will always matter.
-  </p>
+    <div class="response" id="response"></div>
 
-  <div class="proposal-signature">
-    With sincerity, always. ♡
-  </div>
+    <div class="signature">
+        With sincerity, always.
+    </div>
 
-</section>
-
-<section class="proposal-question">
-
-  <p class="eyebrow">AND NOW, MY ONE QUESTION</p>
-
-  <div class="heart-symbol">♡</div>
-
-  <h2>Would you like to<br>
-    be part of my story?
-  </h2>
-
-  <p>
-    Not just for today, but for all the beautiful
-    chapters we may write together.
-  </p>
-
-  <div class="proposal-actions">
-    <button type="button" id="yesButton">
-      Yes, let's see where life takes us ♡
-    </button>
-
-    <button type="button" class="secondary" id="thinkButton">
-      I need a little time
-    </button>
-  </div>
-
-  <div class="proposal-answer" id="proposalAnswer" aria-live="polite"></div>
-
-</section>
+    <a class="back" href="index.html">
+        ← BACK TO THE BEGINNING
+    </a>
 
 </main>
 
-<footer class="site-footer">
-  <p>Some questions are best asked from the heart. ♡</p>
-  <p>For Talaa, with sincerity.</p>
-</footer>
-
-<script src="script.js"></script>
-
 <script>
-  const answer = document.getElementById("proposalAnswer");
+function showAnswer(choice) {
 
-  document.getElementById("yesButton").addEventListener("click", () => {
-    answer.textContent =
-      "Thank you for giving this story a chance. Let's make every chapter beautiful, one moment at a time. ♡";
-    answer.classList.add("show");
-  });
+    const response = document.getElementById("response");
 
-  document.getElementById("thinkButton").addEventListener("click", () => {
-    answer.textContent =
-      "Take all the time you need. There is no pressure. Your feelings matter. ♡";
-    answer.classList.add("show");
-  });
+    if (choice === "yes") {
+        response.innerHTML =
+            "That means a lot to me, Talaa. ♡ " +
+            "Here's to taking things one beautiful step at a time.";
+    } else {
+        response.innerHTML =
+            "That's completely okay, Talaa. " +
+            "Take all the time you need. " +
+            "I respect your feelings and your choice. ♡";
+    }
+
+    response.style.display = "block";
+}
 </script>
 
 </body>
